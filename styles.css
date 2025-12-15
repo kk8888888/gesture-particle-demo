@@ -1,0 +1,313 @@
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* 主容器 */
+.container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 摄像头视频 */
+#camera {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+    opacity: 0.4;
+    transition: opacity 0.3s ease;
+}
+
+#camera.hidden {
+    opacity: 0;
+}
+
+/* 画布层 */
+#handCanvas,
+#particleCanvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#handCanvas {
+    z-index: 10;
+}
+
+#particleCanvas {
+    z-index: 20;
+}
+
+/* 控制面板 */
+.control-panel {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    z-index: 100;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 25px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    min-width: 100px;
+    transition: all 0.3s ease;
+}
+
+.status-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.status-item.active {
+    background: rgba(0, 255, 136, 0.2);
+    border-color: rgba(0, 255, 136, 0.5);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+.status-item.inactive {
+    background: rgba(255, 68, 68, 0.2);
+    border-color: rgba(255, 68, 68, 0.5);
+}
+
+.status-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
+.status-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.status-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+/* 手势提示 */
+.gesture-hints {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 30px;
+    z-index: 100;
+}
+
+.hint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+.hint:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: scale(1.05);
+}
+
+.hint .gesture {
+    font-size: 24px;
+}
+
+.hint .action {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* 手部指示徽章 */
+.hand-badge {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.hand-badge.right {
+    background: rgba(0, 255, 136, 0.3);
+    color: #00ff88;
+    border: 1px solid rgba(0, 255, 136, 0.5);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+.hand-badge.left {
+    background: rgba(255, 107, 157, 0.3);
+    color: #ff6b9d;
+    border: 1px solid rgba(255, 107, 157, 0.5);
+    box-shadow: 0 0 10px rgba(255, 107, 157, 0.3);
+}
+
+.hint.hint-right {
+    border-color: rgba(0, 255, 136, 0.3);
+}
+
+.hint.hint-left {
+    border-color: rgba(255, 107, 157, 0.3);
+}
+
+.hint.hint-right:hover {
+    background: rgba(0, 255, 136, 0.15);
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+}
+
+.hint.hint-left:hover {
+    background: rgba(255, 107, 157, 0.15);
+    box-shadow: 0 0 15px rgba(255, 107, 157, 0.2);
+}
+
+/* 加载界面 */
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 12, 41, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.5s ease;
+}
+
+.loading.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top-color: #00ff88;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* 粒子数字样式 */
+.particle-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 300px;
+    font-weight: 900;
+    color: transparent;
+    pointer-events: none;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .control-panel {
+        flex-direction: column;
+        top: 10px;
+        left: 10px;
+        transform: none;
+        gap: 10px;
+    }
+
+    .status-item {
+        flex-direction: row;
+        padding: 10px 15px;
+        min-width: auto;
+        gap: 10px;
+    }
+
+    .status-icon {
+        font-size: 20px;
+        margin-bottom: 0;
+    }
+
+    .gesture-hints {
+        flex-direction: column;
+        bottom: 10px;
+        gap: 10px;
+    }
+
+    .hint {
+        padding: 8px 16px;
+    }
+}
+
+/* 粒子云增强效果 */
+@keyframes glow {
+
+    0%,
+    100% {
+        filter: brightness(1) drop-shadow(0 0 5px currentColor);
+    }
+
+    50% {
+        filter: brightness(1.3) drop-shadow(0 0 15px currentColor);
+    }
+}
+
+.glow-effect {
+    animation: glow 2s ease-in-out infinite;
+}

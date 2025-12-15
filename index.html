@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手势识别粒子云 | Gesture Particle Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.min.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.min.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.min.js"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- 摄像头视频 -->
+        <video id="camera" autoplay playsinline></video>
+
+        <!-- 手部追踪画布 -->
+        <canvas id="handCanvas"></canvas>
+
+        <!-- 粒子效果画布 -->
+        <canvas id="particleCanvas"></canvas>
+
+        <!-- 控制面板 -->
+        <div class="control-panel">
+            <div class="status-item" id="fingerCount">
+                <span class="status-icon">✋</span>
+                <span class="status-label">手指数量</span>
+                <span class="status-value" id="fingerValue">-</span>
+            </div>
+            <div class="status-item" id="cameraStatus">
+                <span class="status-icon" id="cameraIcon">📷</span>
+                <span class="status-label">摄像头叠加</span>
+                <span class="status-value" id="cameraValue">开启</span>
+            </div>
+            <div class="status-item" id="speakerStatus">
+                <span class="status-icon" id="speakerIcon">🔊</span>
+                <span class="status-label">喇叭</span>
+                <span class="status-value" id="speakerValue">开启</span>
+            </div>
+        </div>
+
+        <!-- 手势提示 -->
+        <div class="gesture-hints">
+            <div class="hint hint-right">
+                <span class="hand-badge right">右手</span>
+                <span class="gesture">✋</span>
+                <span class="action">伸出手指计数 (0-5)</span>
+            </div>
+            <div class="hint hint-left">
+                <span class="hand-badge left">左手</span>
+                <span class="gesture">👍</span>
+                <span class="action">切换摄像头</span>
+            </div>
+            <div class="hint hint-left">
+                <span class="hand-badge left">左手</span>
+                <span class="gesture">✌️</span>
+                <span class="action">切换喇叭</span>
+            </div>
+        </div>
+
+        <!-- 加载指示器 -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>正在加载摄像头和手势识别...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
